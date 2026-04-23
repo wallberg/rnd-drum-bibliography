@@ -1,0 +1,259 @@
+/**
+ * DRUM Bibliography Widget Styles
+ * All styles are scoped with .drum-bibliography prefix
+ */
+
+.drum-bibliography {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header */
+.drum-bibliography-header {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+/* Items container */
+.drum-bibliography-items {
+  min-height: 200px;
+}
+
+/* Bibliography list */
+.drum-bibliography-list {
+  list-style: none;
+  counter-reset: item;
+  padding: 0;
+  margin: 0;
+}
+
+.drum-bibliography-list[start] {
+  counter-reset: item calc(attr(start) - 1);
+}
+
+.drum-bibliography-item {
+  margin-bottom: 25px;
+  padding: 15px;
+  background: #f9f9f9;
+  border-left: 3px solid #0066cc;
+  counter-increment: item;
+  position: relative;
+}
+
+.drum-bibliography-item::before {
+  content: counter(item) ". ";
+  font-weight: bold;
+  color: #666;
+  margin-right: 8px;
+}
+
+.drum-bibliography-citation {
+  margin-bottom: 10px;
+  line-height: 1.8;
+}
+
+.drum-bibliography-citation em {
+  font-style: italic;
+}
+
+.drum-bibliography-abstract {
+  font-size: 14px;
+  color: #666;
+  margin-top: 10px;
+  padding-left: 20px;
+  border-left: 2px solid #ddd;
+}
+
+/* Loading state */
+.drum-bibliography-loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-style: italic;
+}
+
+/* Error state */
+.drum-bibliography-error {
+  text-align: center;
+  padding: 40px;
+  color: #d32f2f;
+  background: #ffebee;
+  border-radius: 4px;
+  border: 1px solid #ef5350;
+}
+
+/* Empty state */
+.drum-bibliography-empty {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-style: italic;
+}
+
+/* Pagination */
+.drum-bibliography-pagination-container {
+  margin-top: 30px;
+}
+
+.drum-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.drum-pagination-btn,
+.drum-pagination-number {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.drum-pagination-btn:hover:not(.disabled),
+.drum-pagination-number:hover:not(.active) {
+  background: #f5f5f5;
+  border-color: #0066cc;
+}
+
+.drum-pagination-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.drum-pagination-number.active {
+  background: #0066cc;
+  color: white;
+  border-color: #0066cc;
+  font-weight: bold;
+}
+
+.drum-pagination-numbers {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.drum-pagination-ellipsis {
+  padding: 0 8px;
+  color: #999;
+}
+
+/* Search input */
+.drum-search {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+
+.drum-search-input {
+  width: 100%;
+  padding: 10px 40px 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.drum-search-input:focus {
+  outline: none;
+  border-color: #0066cc;
+}
+
+.drum-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 5px;
+  font-size: 16px;
+}
+
+.drum-search-clear:hover {
+  color: #333;
+}
+
+/* Sort controls */
+.drum-sort {
+  position: relative;
+}
+
+.drum-sort-label {
+  font-size: 14px;
+  color: #666;
+  margin-right: 8px;
+}
+
+.drum-sort-select {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.drum-sort-select:focus {
+  outline: none;
+  border-color: #0066cc;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .drum-bibliography {
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  .drum-bibliography-header {
+    flex-direction: column;
+  }
+
+  .drum-search {
+    min-width: 100%;
+  }
+
+  .drum-pagination {
+    gap: 5px;
+  }
+
+  .drum-pagination-btn,
+  .drum-pagination-number {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .drum-bibliography-item {
+    padding: 12px;
+  }
+}
+
+/* Print styles */
+@media print {
+  .drum-bibliography-header,
+  .drum-bibliography-pagination-container {
+    display: none;
+  }
+
+  .drum-bibliography-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

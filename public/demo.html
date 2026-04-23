@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRUM Bibliography Widget Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .demo-header {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .demo-header h1 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .demo-header p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .demo-section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .demo-section h2 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 10px;
+        }
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        .code-block code {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+        }
+        .widget-container {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-header">
+        <h1>DRUM Bibliography Widget Demo</h1>
+        <p>JavaScript embed widget for displaying paginated DRUM bibliographies</p>
+        <p><strong>Features:</strong> Pagination, Search, Sorting, Responsive Design</p>
+    </div>
+
+    <div class="demo-section">
+        <h2>Usage Instructions</h2>
+        <p>To embed the DRUM Bibliography widget on your website, include the script and initialize it:</p>
+
+        <h3>Step 1: Include the Script</h3>
+        <div class="code-block">
+            <code>&lt;script src="drum-bibliography.umd.cjs"&gt;&lt;/script&gt;</code>
+        </div>
+
+        <h3>Step 2: Create a Container</h3>
+        <div class="code-block">
+            <code>&lt;div id="bibliography"&gt;&lt;/div&gt;</code>
+        </div>
+
+        <h3>Step 3: Initialize the Widget</h3>
+        <div class="code-block">
+            <code>&lt;script&gt;<br>
+  DrumBibliography.init('#bibliography', {<br>
+    &nbsp;&nbsp;apiUrl: 'https://drum.lib.umd.edu/server',<br>
+    &nbsp;&nbsp;collectionId: 'YOUR-COLLECTION-UUID',<br>
+    &nbsp;&nbsp;itemsPerPage: 10,<br>
+    &nbsp;&nbsp;defaultSort: 'dc.title,ASC',<br>
+    &nbsp;&nbsp;enableSearch: true,<br>
+    &nbsp;&nbsp;enableSort: true<br>
+  });<br>
+&lt;/script&gt;</code>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>Configuration Options</h2>
+        <ul>
+            <li><strong>apiUrl</strong> (required): DSpace REST API base URL</li>
+            <li><strong>collectionId</strong> (required): UUID of the DSpace collection to display</li>
+            <li><strong>itemsPerPage</strong> (optional): Number of items per page (default: 10)</li>
+            <li><strong>defaultSort</strong> (optional): Initial sort order (default: 'dc.title,ASC')</li>
+            <li><strong>enableSearch</strong> (optional): Show search box (default: true)</li>
+            <li><strong>enableSort</strong> (optional): Show sort controls (default: true)</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>Live Demo</h2>
+        <p>Below is a live example of the widget. Note: This demo requires a valid DSpace API endpoint and collection ID to work.</p>
+
+        <div id="demo-widget" class="widget-container"></div>
+    </div>
+
+    <div class="demo-section">
+        <h2>Getting Started with Development</h2>
+        <p>To develop or customize the widget:</p>
+        <div class="code-block">
+            <code># Install dependencies<br>
+npm install<br>
+<br>
+# Start development server<br>
+npm run dev<br>
+<br>
+# Build for production<br>
+npm run build<br>
+<br>
+# Preview production build<br>
+npm run preview</code>
+        </div>
+    </div>
+
+    <!-- Load the widget in development mode -->
+    <script type="module">
+        import { init } from '../src/index.js';
+
+        // Initialize demo widget
+        // NOTE: Replace these with your actual DSpace API URL and collection ID
+        try {
+            init('#demo-widget', {
+                apiUrl: 'https://api.drum.lib.umd.edu/server',
+                collectionId: 'YOUR-COLLECTION-UUID-HERE',
+                itemsPerPage: 10,
+                defaultSort: 'dc.title,ASC',
+                enableSearch: true,
+                enableSort: true
+            });
+        } catch (error) {
+            // Show error message if configuration is invalid
+            const container = document.getElementById('demo-widget');
+            container.innerHTML = `
+                <div style="padding: 40px; text-align: center; background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px;">
+                    <strong>Configuration Required</strong>
+                    <p>To see the widget in action, update the demo.html file with:</p>
+                    <ul style="text-align: left; display: inline-block;">
+                        <li>Your DSpace API URL</li>
+                        <li>A valid collection UUID</li>
+                    </ul>
+                    <p style="color: #666; font-size: 14px;">Error: ${error.message}</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
