@@ -69,7 +69,7 @@ init('#bibliography', {
 | Option | Type | Required | Default | Description |
 |--------|------|----------|---------|-------------|
 | `apiUrl` | string | Yes | - | DSpace REST API base URL |
-| `collectionId` | string | Yes | - | UUID of the DSpace collection |
+| `collectionId` | string | Yes | - | UUID of the DSpace collection or community |
 | `itemsPerPage` | number | No | 10 | Number of items per page |
 | `defaultSort` | string | No | 'dc.title,ASC' | Initial sort order |
 | `enableSearch` | boolean | No | true | Show search functionality |
@@ -93,11 +93,21 @@ Available sort values for `defaultSort`:
 2. **CORS configured** to allow requests from your domain
 3. **Collection UUID** for the items you want to display
 
-### Finding Your Collection UUID
+### Finding Your Collection or Community UUID
 
+The widget supports scoping to either a collection or a community:
+
+**For Collections:**
 1. Navigate to your collection in DSpace
 2. The UUID is in the URL: `https://drum.lib.umd.edu/collections/{UUID}`
-3. Use this UUID in the `collectionId` option
+3. Example: `a96d44b7-57d2-46ed-80e9-98f316a82a19`
+
+**For Communities:**
+1. Navigate to your community in DSpace
+2. The UUID is in the URL: `https://drum.lib.umd.edu/communities/{UUID}`
+3. Example: `14dd3089-86f9-4bac-949f-347e0c637984`
+
+Use either UUID in the `collectionId` option to scope the widget to that collection or community.
 
 ### CORS Configuration
 

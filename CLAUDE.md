@@ -64,8 +64,17 @@ State changes trigger `loadItems()`, which fetches new data and re-renders the U
 
 **DSpaceClient** (`src/api/dspace.js`) handles all API communication:
 
-- **Collection Items**: `/api/core/collections/{id}/items` - Get paginated items
-- **Search**: `/api/discover/search/objects` - Search within collection
+- **Base URL**: `https://api.drum.lib.umd.edu/server/api`
+- **Discover Endpoint**: `/api/discover/search/objects` - Used for ALL searching and browsing
+  - The `scope` parameter accepts both collection and community UUIDs
+  - For browsing (no search query), use `query=*` to match all items
+  - For searching, use `query={searchText}` to filter results
+  - Examples from DRUM:
+    - Collection: `a96d44b7-57d2-46ed-80e9-98f316a82a19`
+    - Community: `14dd3089-86f9-4bac-949f-347e0c637984`
+  - Example URLs:
+    - Browse all: `/api/discover/search/objects?scope={uuid}&query=*&page=0&size=10`
+    - Search: `/api/discover/search/objects?scope={uuid}&query=test&page=0&size=10`
 - **Response Normalization**: Transforms DSpace metadata format to simplified structure
 
 **Item Format**:
@@ -88,6 +97,7 @@ State changes trigger `loadItems()`, which fetches new data and re-renders the U
 - `dc.contributor.author` / `dc.creator` - Authors
 - `dc.date.issued` - Publication date
 - `dc.description.abstract` - Abstract
+- `dc.identifier.uri` - DRUM handle/URI for the item
 - `dc.type` - Item type
 - `dc.publisher` - Publisher
 
@@ -171,9 +181,11 @@ Edit `src/styles/widget.css` - all styles must use `.drum-bibliography` prefix
 
 ## DSpace API Notes
 
+- **Always use discover endpoint**: All requests use `/api/discover/search/objects` with `scope` parameter
+- **Browse vs Search**: Use `query=*` for browsing all items, `query={text}` for searching
 - API uses `page` parameter (0-indexed)
 - Sort format: `{field},{direction}` (e.g., `dc.title,ASC`)
-- Search returns items wrapped in `_embedded.searchResult._embedded.objects`
-- Collection items are in `_embedded.items`
+- Search/discover returns items wrapped in `_embedded.searchResult._embedded.objects`
+- Each result object has the item in `_embedded.indexableObject`
 - Metadata is array-based: `[{value: "..."}]`
 - CORS must be configured on DSpace server for cross-origin requests
