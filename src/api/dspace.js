@@ -50,7 +50,18 @@ export class DSpaceClient {
 
       // Extract items from search response
       const items = this.extractSearchResults(data);
-      const totalElements = data.page?.totalElements || 0;
+
+      // DSpace discover endpoint returns pagination in _embedded.searchResult.page or top-level page
+      const pageInfo = data.page || data._embedded?.searchResult?.page || {};
+      const totalElements = pageInfo.totalElements || 0;
+
+      // Debug logging
+      console.log('DSpace API Response:', {
+        itemsFound: items.length,
+        totalElements,
+        totalPages: Math.ceil(totalElements / size),
+        pageInfo
+      });
 
       return {
         items: items.map(item => this.normalizeItem(item)),

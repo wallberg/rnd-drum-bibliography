@@ -121,6 +121,13 @@ export class Pagination {
    * @private
    */
   goToPage(page) {
+    console.log('goToPage called:', {
+      requestedPage: page,
+      currentPage: this.currentPage,
+      totalPages: this.totalPages,
+      willNavigate: page >= 0 && page < this.totalPages && page !== this.currentPage
+    });
+
     if (page >= 0 && page < this.totalPages && page !== this.currentPage) {
       this.onPageChange(page);
     }
