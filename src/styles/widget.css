@@ -63,6 +63,21 @@
   font-style: italic;
 }
 
+.drum-bibliography-citation a {
+  color: #0066cc;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.drum-bibliography-citation a:hover {
+  color: #0052a3;
+  text-decoration: underline;
+}
+
+.drum-bibliography-citation a:visited {
+  color: #551a8b;
+}
+
 .drum-bibliography-abstract {
   font-size: 14px;
   color: #666;

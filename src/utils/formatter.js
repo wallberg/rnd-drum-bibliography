@@ -21,17 +21,33 @@ export function formatCitation(item) {
     parts.push(`(${year})`);
   }
 
-  // Title
+  // Title - make it a link to the DRUM item
   if (item.title) {
-    parts.push(`<em>${item.title}</em>`);
+    if (item.url) {
+      parts.push(`<em><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a></em>`);
+    } else {
+      parts.push(`<em>${escapeHtml(item.title)}</em>`);
+    }
   }
 
   // Publisher
   if (item.publisher) {
-    parts.push(item.publisher);
+    parts.push(escapeHtml(item.publisher));
   }
 
   return parts.join('. ') + '.';
+}
+
+/**
+ * Escape HTML to prevent XSS
+ * @param {string} text - Text to escape
+ * @returns {string}
+ */
+function escapeHtml(text) {
+  if (!text) return '';
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
 }
 
 /**
